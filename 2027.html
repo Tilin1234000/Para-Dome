@@ -1,1 +1,664 @@
 
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f9e8ee">
+<title>Para El Amor de mi vida ♡ | Nuestro 2027</title>
+
+<style>
+:root {
+  --rosa: #e8b9c9;
+  --rosa-claro: #f8e4eb;
+  --rosa-fondo: #fff5f7;
+  --rosa-fuerte: #c986a3;
+  --lavanda: #e9e0f2;
+  --crema: #fffaf3;
+  --dorado: #c6a36c;
+  --texto: #745363;
+  --texto-claro: #a47f91;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: Georgia, serif;
+  color: var(--texto);
+  background:
+    radial-gradient(circle at 10% 10%, #f5dce7, transparent 40%),
+    radial-gradient(circle at 90% 90%, #e9e0f2, transparent 40%),
+    linear-gradient(135deg, #fff8f8, #f9edf3, #f7f1fa);
+  overflow-x: hidden;
+}
+
+.pantalla {
+  min-height: 100vh;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 18px;
+  animation: aparecer 1s ease;
+}
+
+.pantalla.activa {
+  display: flex;
+}
+
+.contenido {
+  width: 100%;
+  max-width: 460px;
+  text-align: center;
+}
+
+.fecha {
+  color: var(--rosa-fuerte);
+  letter-spacing: 4px;
+  font-size: 12px;
+  margin-bottom: 24px;
+}
+
+.decoracion {
+  font-size: 43px;
+  margin-bottom: 20px;
+  animation: flotar 3s ease-in-out infinite;
+}
+
+h1 {
+  font-size: clamp(32px, 9vw, 46px);
+  font-weight: normal;
+  line-height: 1.25;
+  margin-bottom: 20px;
+  color: #a96e88;
+}
+
+.subtitulo {
+  color: var(--texto-claro);
+  font-size: 16px;
+  line-height: 1.7;
+  margin-bottom: 28px;
+}
+
+.carta {
+  background: rgba(255,255,255,.77);
+  border: 1px solid #f0d5df;
+  border-radius: 23px;
+  padding: 27px 22px;
+  text-align: left;
+  line-height: 1.9;
+  font-size: 15px;
+  color: #765969;
+  box-shadow: 0 12px 35px rgba(190,135,159,.12);
+}
+
+.carta p {
+  margin-bottom: 17px;
+}
+
+.firma {
+  text-align: center;
+  color: #c17f9e;
+  font-style: italic;
+  margin-top: 22px;
+  font-size: 18px;
+}
+
+/* FOTOGRAFÍA 2026 */
+
+.marco-foto {
+  background: #fff;
+  padding: 10px 10px 17px;
+  border-radius: 5px;
+  transform: rotate(-2deg);
+  max-width: 310px;
+  margin: 0 auto 32px;
+  box-shadow: 0 10px 30px rgba(153,105,130,.17);
+}
+
+.marco-foto img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: #f5e4eb;
+}
+
+.texto-foto {
+  color: #a4778d;
+  font-size: 14px;
+  margin-top: 12px;
+  font-style: italic;
+}
+
+/* SEGUNDA PARTE */
+
+.segunda-parte {
+  margin-top: 35px;
+  padding: 27px 19px;
+  border-radius: 25px;
+  border: 1px solid #e9cbdc;
+  background: linear-gradient(
+    145deg,
+    #fff9fa,
+    #f8e8f0,
+    #f0eafa
+  );
+  box-shadow: 0 12px 35px rgba(190,135,159,.15);
+}
+
+.numero-capitulo {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #b67f99;
+  margin-bottom: 17px;
+}
+
+.candado {
+  font-size: 35px;
+  margin-bottom: 12px;
+}
+
+.segunda-parte h2 {
+  font-size: 25px;
+  font-weight: normal;
+  color: #a96e88;
+  margin-bottom: 12px;
+}
+
+.segunda-parte p {
+  color: #947487;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.fecha-desbloqueo {
+  margin-top: 20px;
+  color: #bd8ca2;
+  letter-spacing: 2px;
+  font-size: 12px;
+}
+
+.boton {
+  display: inline-block;
+  margin-top: 25px;
+  width: 100%;
+  padding: 16px 15px;
+  border: 1px solid #e2bdcf;
+  border-radius: 35px;
+  background: linear-gradient(135deg,#e9c3d3,#d8a8bf);
+  color: #795166;
+  font-family: Georgia, serif;
+  font-size: 15px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(190,135,159,.15);
+}
+
+.boton:active {
+  transform: scale(.97);
+}
+
+.boton:disabled {
+  opacity: 1;
+  cursor: not-allowed;
+  background: linear-gradient(135deg,#ead7e2,#e1d5e9);
+  color: #987d91;
+  border: 1px solid #e5d3df;
+}
+
+.nota {
+  color: #b18c9f;
+  font-size: 12px;
+  margin-top: 17px;
+  font-style: italic;
+}
+
+/* RECUERDOS 2027 */
+
+.seccion-recuerdos {
+  margin-top: 35px;
+  padding: 25px 17px;
+  border: 1px solid #ecd6e2;
+  border-radius: 22px;
+  background: rgba(255,255,255,.65);
+  box-shadow: 0 10px 25px rgba(190,135,159,.09);
+}
+
+.seccion-recuerdos h2 {
+  color: #ae7891;
+  font-size: 24px;
+  font-weight: normal;
+  margin-bottom: 13px;
+}
+
+.marco-vacio {
+  width: 205px;
+  margin: 24px auto;
+  padding: 12px 12px 19px;
+  background: #fff;
+  color: #98748a;
+  transform: rotate(2deg);
+  box-shadow: 0 10px 25px rgba(153,105,130,.15);
+}
+
+.foto-pendiente {
+  height: 175px;
+  background: linear-gradient(145deg,#f9e4eb,#eee4f5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.foto-pendiente span {
+  font-size: 42px;
+}
+
+.marco-vacio p {
+  font-size: 13px;
+  margin-top: 12px;
+  font-style: italic;
+}
+
+.texto-recuerdos {
+  color: #94778a;
+  line-height: 1.8;
+  font-size: 15px;
+}
+
+.resumen {
+  font-size: 18px;
+  margin-top: 30px;
+  line-height: 2;
+  color: #b47d97;
+}
+
+.pie {
+  color: #bc98aa;
+  font-size: 11px;
+  margin-top: 32px;
+  letter-spacing: 2px;
+}
+
+#final {
+  display: none;
+  margin-top: 35px;
+  padding: 20px;
+  animation: aparecer 1s ease;
+}
+
+.corazon {
+  position: fixed;
+  top: -30px;
+  z-index: 10;
+  pointer-events: none;
+  animation: caer linear forwards;
+}
+
+@keyframes aparecer {
+  from {opacity:0; transform:translateY(15px);}
+  to {opacity:1; transform:translateY(0);}
+}
+
+@keyframes flotar {
+  0%,100% {transform:translateY(0);}
+  50% {transform:translateY(-10px);}
+}
+
+@keyframes caer {
+  to {
+    transform:translateY(110vh) rotate(360deg);
+    opacity:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PRIMERA PARTE: 2026 -->
+
+<section id="inicio" class="pantalla activa">
+<div class="contenido">
+
+<div class="fecha">31 · 12 · 2026</div>
+
+<div class="decoracion">♡</div>
+
+<h1>Antes de que termine el año...</h1>
+
+<div class="subtitulo">
+Hay algo que no quiero dejar sin decirte amor.
+</div>
+
+<div class="marco-foto">
+
+<img src="Dome.jpg"
+alt="Un recuerdo especial de nosotros en 2026"
+onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+
+<div style="display:none;height:220px;align-items:center;justify-content:center;flex-direction:column;color:#a4778d;">
+<span style="font-size:40px;">♡</span>
+<p>Un recuerdo especial</p>
+</div>
+
+<div class="texto-foto">
+Un recuerdo que siempre llevaré conmigo ♡
+</div>
+
+</div>
+
+<div class="carta">
+
+<p><strong>Mi Amor 💗:</strong></p>
+
+<p>
+Antes de que este año llegue a su final, quiero detenerme un momento para decirte algo: gracias.
+</p>
+
+<p>
+Gracias por haber llegado a mi vida, por cada sonrisa, cada abrazo, cada conversación y cada instante que, sin darte cuenta, hiciste especial.
+</p>
+
+<p>
+No sé si el 2026 fue perfecto para ti, pero sé que entre todas las cosas que pasaron, una de mis favoritas fue encontrarte y comenzar a escribir esta historia contigo.
+</p>
+
+<p>
+Si pudiera guardar algunos momentos de este año para volver a vivirlos, muchos tendrían tu nombre.
+</p>
+
+<p>
+No quiero que termine este año sin recordarte cuánto te amo y lo feliz que me hace tenerte en mi vida.
+</p>
+
+<p>
+Y aunque el calendario esté a punto de cambiar, hay algo que no quiero que cambie nunca: mis ganas de seguir eligiéndote.
+</p>
+
+
+<p>
+Llevo conmigo y en mi memoria cada instante recorrido en este año, y solo puedo agradecer infinitamente por estar, ser y permitirme ser parte de tu vida 💗 
+</p>
+
+<p>
+Yo te amo muchoo muchoo al infinito factorial ❤️ 
+</p>
+
+<div class="firma">Con todo mi amor ♡</div>
+
+</div>
+
+<!-- SEGUNDA PARTE BLOQUEADA -->
+
+<div class="segunda-parte">
+
+<div class="numero-capitulo">
+CAPÍTULO 02 · 2027
+</div>
+
+<div class="candado" id="candado">🔒</div>
+
+<h2>Nuestra historia continúa...</h2>
+
+<p>
+Una nueva carta, nuevos sueños y muchos recuerdos que todavía nos esperan.
+</p>
+
+<div class="fecha-desbloqueo">
+✧ 01 · ENERO · 2027 ✧
+</div>
+
+<button class="boton" id="boton2027"
+onclick="cambiarPantalla()" disabled>
+Segunda parte: desbloqueada en 2027 ♡
+</button>
+
+<div class="nota" id="estado">
+Algunas sorpresas necesitan esperar su momento...
+</div>
+
+</div>
+
+<div class="pie">UNA HISTORIA QUE CONTINÚA ♡</div>
+
+</div>
+</section>
+
+
+<!-- SEGUNDA PARTE: 2027 -->
+
+<section id="nuevo" class="pantalla">
+<div class="contenido">
+
+<div class="fecha">01 · 01 · 2027</div>
+
+<div class="decoracion">✨ ♡ ✨</div>
+
+<h1>¡Feliz año nuevo, mi amor!</h1>
+
+<div class="subtitulo">
+Un nuevo comienzo, una nueva oportunidad de seguir construyendo nuestra historia.
+</div>
+
+<div class="carta">
+
+<p><strong>Hola mi amor, Feliz Año !! </strong></p>
+
+<p>
+¡Lo logramos! Un año nuevo acaba de comenzar y hay algo que quiero que sepas desde el primer momento:
+</p>
+
+<p>
+Quiero que este año esté lleno de oportunidades para ti, que cumplas tus metas, que descubras lo increíble que eres y que nunca dudes de todo lo que puedes conseguir.
+</p>
+
+<p>
+Quiero verte crecer, verte feliz, acompañarte en tus días buenos y abrazarte cuando las cosas no salgan como esperabas.
+</p>
+
+<p>
+No puedo prometerte que todos los días serán fáciles, pero sí quiero prometerte que mientras podamos, voy a seguir construyendo recuerdos contigo.
+</p>
+
+<p>
+Tenemos lugares por conocer, fotografías por tomar, aventuras por vivir, sueños por cumplir y muchísimas páginas por escribir.
+</p>
+
+<p>
+No sé exactamente qué nos espera este año, pero hay algo que sí tengo claro:
+</p>
+
+<p>
+<strong>
+Si hay algo que quiero repetir en el 2027, es tenerte en mi vida.
+</strong>
+</p>
+
+<div class="firma">
+Feliz año nuevo amor 💗 
+</div>
+
+</div>
+
+<!-- INVITACIÓN A NUEVOS RECUERDOS -->
+
+<div class="seccion-recuerdos">
+
+<div style="font-size:30px;margin-bottom:15px;">📸 ♡</div>
+
+<h2>Y ahora... ¡a crear recuerdos!</h2>
+
+<p class="texto-recuerdos">
+Este espacio todavía está vacío, pero quiero que durante este año lo llenemos de fotografías, aventuras, abrazos, viajes y momentos que algún día podamos mirar y decir: ¿te acuerdas de esto?
+</p>
+
+<div class="marco-vacio">
+
+<div class="foto-pendiente">
+<span>♡</span>
+<strong>PRÓXIMO RECUERDO</strong>
+</div>
+
+<p>Nuestra primera foto del 2027...</p>
+
+</div>
+
+<p class="texto-recuerdos">
+Que nunca nos falten motivos para sacar una foto y guardar un pedacito de nuestra historia.
+</p>
+
+</div>
+
+<div class="resumen">
+365 nuevas oportunidades ♡<br>
+12 nuevos capítulos ♡<br>
+Infinitos recuerdos por crear.
+</div>
+
+<button class="boton" onclick="celebrar()">
+Un último abrazo... ♡
+</button>
+
+<div id="final">
+
+<h1 style="font-size:36px;">Te amo ❤️</h1>
+
+<p class="subtitulo">
+Hoy, mañana y en todos los años que nos permitan compartir.
+</p>
+
+<div style="font-size:45px;">∞ ♡ ∞</div>
+
+<p style="color:#ae7891;margin-top:20px;line-height:1.8;">
+Gracias por ser parte de mi historia.<br>
+  Por sobre todo, gracias por coincidir 💗 
+</p>
+
+</div>
+
+<div class="pie">NUESTRO 2027 APENAS COMIENZA ♡</div>
+
+</div>
+</section>
+
+
+<script>
+
+// MODO DE PRUEBA
+// true = permite abrir el 2027 antes de tiempo.
+// false = bloqueo por fecha real.
+
+const MODO_REVISION = false;
+
+
+// DESBLOQUEO
+
+function verificarFecha() {
+
+  const boton = document.getElementById("boton2027");
+  const candado = document.getElementById("candado");
+  const fecha = new Date();
+
+  const desbloqueado =
+    MODO_REVISION || fecha.getFullYear() >= 2027;
+
+  boton.disabled = !desbloqueado;
+
+  if (desbloqueado) {
+
+    boton.textContent = "Abrir segunda parte ♡";
+    candado.textContent = "🔓";
+
+    document.getElementById("estado").textContent =
+      "El nuevo capítulo de nuestra historia comienza...";
+
+  } else {
+
+    boton.textContent =
+      "Segunda parte: desbloqueada en 2027 ♡";
+
+    candado.textContent = "🔒";
+
+  }
+}
+
+
+// CAMBIO DE PANTALLA
+
+function cambiarPantalla() {
+
+  const fecha = new Date();
+
+  if (!MODO_REVISION && fecha.getFullYear() < 2027) {
+    verificarFecha();
+    return;
+  }
+
+  document.getElementById("inicio").classList.remove("activa");
+  document.getElementById("nuevo").classList.add("activa");
+
+  window.scrollTo(0,0);
+
+  lluviaCorazones();
+}
+
+
+// LLUVIA DE CORAZONES
+
+function lluviaCorazones() {
+
+  for (let i = 0; i < 35; i++) {
+
+    setTimeout(() => {
+
+      const h = document.createElement("div");
+
+      h.className = "corazon";
+
+      h.textContent = ["♡","♥","✨","💕"][
+        Math.floor(Math.random()*4)
+      ];
+
+      h.style.left = Math.random()*100 + "vw";
+      h.style.fontSize = (15+Math.random()*20) + "px";
+      h.style.animationDuration = (3+Math.random()*4) + "s";
+
+      document.body.appendChild(h);
+
+      setTimeout(() => h.remove(),7500);
+
+    },i*100);
+
+  }
+}
+
+
+// MENSAJE FINAL
+
+function celebrar() {
+
+  document.getElementById("final").style.display = "block";
+
+  lluviaCorazones();
+
+  document.getElementById("final").scrollIntoView({
+    behavior:"smooth",
+    block:"center"
+  });
+
+}
+
+verificarFecha();
+
+</script>
+
+</body>
+</html>
+
